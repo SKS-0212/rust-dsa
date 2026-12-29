@@ -178,3 +178,4 @@ Claude adds a row each time a guess goes wrong. Read this list on Sundays.
 | Date | Problem | Guessed | Was | The clue you missed |
 |---|---|---|---|---|
 | 28 Dec 2026 | Chess teams of two, smallest total difference | `HashMap` | Sort first | "Smallest difference" asks for the **closest** values, and sorting puts them next to each other. A map only finds an exact value. |
+| 29 Dec 2026 | Most items on a budget | `HashMap` | Sort first | "Largest number of items" means buying the **cheapest first**, so the order matters. A map has no order. |

@@ -1,7 +1,6 @@
 // Time: O(n^2)        Space: O(1)
-fn first_uniq_char_brute(s: String) -> i32{
-
-    for (index, letter) in s.bytes().enumerate(){
+fn first_uniq_char_brute(s: String) -> i32 {
+    for (index, letter) in s.bytes().enumerate() {
         let count: i32 = count_letter(&s, letter);
         if count == 1 {
             return index as i32;
@@ -11,15 +10,15 @@ fn first_uniq_char_brute(s: String) -> i32{
 }
 
 // Time: O(n)       Space: O(1)
-fn first_uniq_char_optimal(s: String) -> i32{
+fn first_uniq_char_optimal(s: String) -> i32 {
     let mut counts: [i32; 26] = [0; 26];
 
-    for letter in s.bytes(){
-        let slot: usize =(letter - b'a') as usize;
+    for letter in s.bytes() {
+        let slot: usize = (letter - b'a') as usize;
         counts[slot] += 1;
     }
 
-    for (index ,letter) in s.bytes().enumerate(){
+    for (index, letter) in s.bytes().enumerate() {
         let slot: usize = (letter - b'a') as usize;
 
         if counts[slot] == 1 {
@@ -31,14 +30,20 @@ fn first_uniq_char_optimal(s: String) -> i32{
 }
 
 fn main() {
-    println!("brute: {}", first_uniq_char_brute("loveleetcode".to_string()));
-    println!("optimal: {}", first_uniq_char_optimal("loveleetcode".to_string()));
+    println!(
+        "brute: {}",
+        first_uniq_char_brute("loveleetcode".to_string())
+    );
+    println!(
+        "optimal: {}",
+        first_uniq_char_optimal("loveleetcode".to_string())
+    );
 }
 
-fn count_letter(word: &str, letter: u8) -> i32{
+fn count_letter(word: &str, letter: u8) -> i32 {
     let mut count = 0;
-    for byte in word.bytes(){
-        if letter == byte{
+    for byte in word.bytes() {
+        if letter == byte {
             count += 1;
         }
     }

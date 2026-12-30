@@ -1,9 +1,9 @@
-fn count_letter(word: &str, letter: u8)-> i32{
+fn count_letter(word: &str, letter: u8) -> i32 {
     let mut count: i32 = 0;
-    for byte in word.bytes(){
+    for byte in word.bytes() {
         println!("{byte}");
-        if byte == letter{
-            count +=1;
+        if byte == letter {
+            count += 1;
         }
     }
     count

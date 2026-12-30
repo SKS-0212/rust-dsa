@@ -4,7 +4,56 @@ Most problems are a known technique in a costume. This guide helps you see throu
 
 ---
 
+## Start here: how to answer in four steps
+
+Use this for every pattern guess. The numbered sections below are for looking things up.
+
+**Step 1. Solve the example by hand.** Use a pen, and watch what your hand does.
+
+**Step 2. Find your action in this table.**
+
+| Your hand... | Tool | Usual cost |
+|---|---|---|
+| picks the smallest, biggest, cheapest or closest | **sort first** | O(n log n) |
+| checks "have I seen this?" | **`HashSet`** | O(n) |
+| checks "have I seen this, and where?" | **`HashMap`**, value → index | O(n) |
+| counts how many of each | **`HashMap`** counting, or 26 slots for `a` to `z` | O(n) |
+| puts matching items into piles | **`HashMap`** grouping, key → list | O(n), times the cost of making one key |
+
+Claude adds a row when you learn a new pattern.
+
+**Step 3. Test your choice.** If you chose a map, fill in all three blanks:
+
+> *"The key is ___, the value is ___, and for each item I look up ___."*
+
+One blank empty? Then it is not a map. Go back to step 2 and look at the first row again.
+
+**Step 4. Say the full answer.**
+
+> *"I think this is ___, because the problem says ___, and it costs O(___)."*
+
+### Two worked examples
+
+| Step | Digit Twins: size of the largest set of numbers with the same digits | The Gift Bag: lowest total price for `k` items |
+|---|---|---|
+| Example | `[112, 35, 211, 53, 121]` → 3 | `[8, 2, 5, 1]`, `k = 2` → 3 |
+| 1. By hand | 112, 211, 121 in one pile, 35 and 53 in another | Take 1, the cheapest, then 2, the next cheapest |
+| 2. Action | Putting matching items into piles | Picking the smallest |
+| 3. Test | Key: sorted digits. Value: list of numbers. Look up: this number's sorted digits. **All three filled.** | Key: price. Value: count. Look up: nothing. **Not a map.** |
+| 4. Answer | **`HashMap` grouping**, because of "same digits", O(n * k) for `k` digits | **Sort first**, because of "lowest total", O(n log n) |
+
+### Your trap: sort or map
+
+You chose a map instead of sorting on Days 1, 2 and 3. Before you say "map", ask:
+
+- Do I need to **find** a value I already know? → set or map
+- Do I need the **smallest, biggest or closest**, whatever it is? → sort first
+
+---
+
 ## 1. Seven questions, in this order
+
+The longer version, for harder problems.
 
 Spend five minutes here before you type anything.
 
@@ -40,6 +89,7 @@ A limit on the **values** is a clue too. Values up to 100 suggest counting. A ta
 | The problem says | Think of first |
 |---|---|
 | "seen before", "duplicate", "pair with sum", unsorted | hash map or set |
+| "lowest total", "cheapest", "as many as possible", "closest together" | sort first |
 | "sorted array" and a pair or triple | two pointers |
 | "sorted", or "O(log n)" | binary search |
 | "longest or shortest **subarray / substring** with..." | sliding window |
@@ -179,3 +229,4 @@ Claude adds a row each time a guess goes wrong. Read this list on Sundays.
 |---|---|---|---|---|
 | 28 Dec 2026 | Chess teams of two, smallest total difference | `HashMap` | Sort first | "Smallest difference" asks for the **closest** values, and sorting puts them next to each other. A map only finds an exact value. |
 | 29 Dec 2026 | Most items on a budget | `HashMap` | Sort first | "Largest number of items" means buying the **cheapest first**, so the order matters. A map has no order. |
+| 30 Dec 2026 | The Gift Bag, lowest total for k items | `HashMap` | Sort first | "Lowest total" means taking the **cheapest** items. Nothing is looked up, so there is no key. |

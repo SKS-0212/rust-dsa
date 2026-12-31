@@ -15,6 +15,7 @@ Use this for every pattern guess. The numbered sections below are for looking th
 | Your hand... | Tool | Usual cost |
 |---|---|---|
 | picks the smallest, biggest, cheapest or closest | **sort first** | O(n log n) |
+| puts **small whole numbers** in order (ages, ratings, up to about a million) | **counting sort**, one slot per value | O(n + number of slots) |
 | checks "have I seen this?" | **`HashSet`** | O(n) |
 | checks "have I seen this, and where?" | **`HashMap`**, value → index | O(n) |
 | counts how many of each | **`HashMap`** counting, or 26 slots for `a` to `z` | O(n) |
@@ -44,7 +45,7 @@ One blank empty? Then it is not a map. Go back to step 2 and look at the first r
 
 ### Your trap: sort or map
 
-You chose a map instead of sorting on Days 1, 2 and 3. Before you say "map", ask:
+You chose a map instead of sorting on Days 1, 2 and 3, and got it right on Day 4. Before you say "map", ask:
 
 - Do I need to **find** a value I already know? → set or map
 - Do I need the **smallest, biggest or closest**, whatever it is? → sort first

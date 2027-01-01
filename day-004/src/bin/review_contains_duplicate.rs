@@ -1,11 +1,11 @@
 use std::collections::HashSet;
 
 // Time: O(n)       Space: O(n)
-fn contains_duplicate_optimal(nums: Vec<i32>) -> bool{
+fn contains_duplicate_optimal(nums: Vec<i32>) -> bool {
     let mut count_set: HashSet<i32> = HashSet::new();
 
-    for num in nums{
-        if !count_set.insert(num){
+    for num in nums {
+        if !count_set.insert(num) {
             return true;
         }
     }
@@ -13,9 +13,8 @@ fn contains_duplicate_optimal(nums: Vec<i32>) -> bool{
     false
 }
 
-
 fn main() {
-    println!(" optimal {}", contains_duplicate_optimal(vec![1,2,3,1]));
+    println!(" optimal {}", contains_duplicate_optimal(vec![1, 2, 3, 1]));
 }
 
 #[cfg(test)]

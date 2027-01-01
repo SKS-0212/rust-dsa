@@ -20,6 +20,7 @@ Use this for every pattern guess. The numbered sections below are for looking th
 | checks "have I seen this, and where?" | **`HashMap`**, value → index | O(n) |
 | counts how many of each | **`HashMap`** counting, or 26 slots for `a` to `z` | O(n) |
 | puts matching items into piles | **`HashMap`** grouping, key → list | O(n), times the cost of making one key |
+| adds up **part of a list**, again and again | **prefix sums** (road signs): `signs[right + 1] - signs[left]` | O(n) once, then O(1) per question |
 
 Claude adds a row when you learn a new pattern.
 

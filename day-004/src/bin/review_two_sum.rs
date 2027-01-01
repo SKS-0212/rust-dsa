@@ -1,21 +1,19 @@
 use std::collections::HashMap;
 // Time: O(n)       Space: O(n)
-fn two_sum_optimal(nums: Vec<i32>, target: i32) -> Vec<i32>{
+fn two_sum_optimal(nums: Vec<i32>, target: i32) -> Vec<i32> {
     let mut seen: HashMap<i32, i32> = HashMap::new();
 
-
-    for (index ,&num) in nums.iter().enumerate(){
+    for (index, &num) in nums.iter().enumerate() {
         let remaining: i32 = target - num;
 
-        if let Some(&i) = seen.get(&remaining){
-            return  vec![i, index as i32 ];
+        if let Some(&i) = seen.get(&remaining) {
+            return vec![i, index as i32];
         }
 
-        seen.insert(num,index as i32);
+        seen.insert(num, index as i32);
     }
     vec![]
 }
-
 
 fn main() {
     println!("{:?}", two_sum_optimal(vec![2, 7, 11, 15], 9));
